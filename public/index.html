@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dra. Carolina Mendes · Flebología</title>
+<meta name="description" content="Flebología: consulta, escleroterapia, drenaje con botas y ondas de choque. Sacá tu turno online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#f2f5f9;--panel:#fff;--soft:#e7eef6;--ink:#18283a;--muted:#617487;--line:#dde5ee;
+  --blue:#1d4e89;--red:#c0262d;--green:#1f7a4d;--amber:#a35a00}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+h1,h2,h3{margin:0;line-height:1.15}
+.muted{color:var(--muted)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.btn{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;padding:12px 18px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center}
+.btn.ghost{background:var(--soft);color:var(--blue)}
+.btn.green{background:var(--green)}
+.btn.danger{background:none;color:var(--red);border:1.5px solid var(--red)}
+.btn.wa{background:#1f8f4e}
+.btn[disabled],.btn.off{opacity:.45;pointer-events:none}
+input,select,textarea{width:100%;font:16px Inter,system-ui;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.err{color:var(--red);font-size:14px;margin-top:10px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--soft);color:var(--blue)}
+.pill.amber{background:#f8ecd9;color:var(--amber)}.pill.green{background:#dcefe5;color:var(--green)}.pill.red{background:#f8dfe0;color:var(--red)}.pill.gray{background:var(--line);color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:520px){.two.st{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:60;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw}
+
+/* ===== Sitio público ===== */
+.site-top{background:var(--panel);border-bottom:1px solid var(--line)}
+.site-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;padding-bottom:14px}
+.brand{font:600 20px/1.1 Fraunces,Georgia,serif}
+.brand small{display:block;font:500 12px Inter;color:var(--muted);letter-spacing:.04em;margin-top:3px}
+.prolink{font-size:14px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.hero{padding:44px 0 26px}
+.hero h1{font:600 clamp(30px,6vw,46px)/1.08 Fraunces,Georgia,serif;max-width:17ch}
+.hero p{color:var(--muted);font-size:17px;max-width:54ch;margin:14px 0 22px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.svc{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.svc.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--soft)}
+.svc b{font-size:16px}.svc .price{font:600 22px Fraunces,serif;color:var(--blue)}
+.book{background:var(--panel);border-radius:20px;padding:22px;margin:26px 0 40px}
+.steps{display:flex;gap:6px;margin:14px 0 18px}.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--blue)}
+.step h3{font-size:18px;margin-bottom:4px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+.dchip{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:#fbfcfe;border-radius:14px;padding:10px 0;width:64px;text-align:center}
+.dchip small{display:block;font-size:12px;color:var(--muted);text-transform:capitalize}.dchip b{font-size:19px}
+.dchip.on{background:var(--blue);border-color:var(--blue);color:#fff}.dchip.on small{color:#dbe6f3}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:6px}
+.slot{border:1px solid var(--line);background:#fbfcfe;border-radius:10px;padding:10px 0;font-weight:600;font-size:15px}
+.slot.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fbfcfe;border-radius:999px;padding:9px 16px;font-weight:600}
+.chip.on{border-color:var(--blue);color:var(--blue);background:var(--soft)}
+.summary{background:var(--soft);border-radius:14px;padding:14px;margin:12px 0}
+.pay{background:#f5ecef;border-radius:14px;padding:16px;margin-top:10px}
+.pay .amount{font:600 30px Fraunces,serif;color:#7a2e3b}
+.alias{display:flex;gap:10px;align-items:center;background:#fff;border:1px dashed #7a2e3b;border-radius:10px;padding:10px 12px;margin-top:10px}
+.alias code{flex:1;font-size:17px;font-weight:700;word-break:break-all}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.done{text-align:center;padding:16px 0}.done .ok{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;font-size:32px;display:grid;place-items:center;margin:0 auto 12px}
+footer.site{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+/* ===== Login ===== */
+#vLogin{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lcard{background:var(--panel);border-radius:20px;padding:26px;width:min(420px,100%);box-shadow:0 10px 40px rgba(20,40,70,.08)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 4px}
+.role{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 10px;font-weight:600}
+.role.on{border-color:var(--blue);color:var(--blue);background:var(--soft)}
+
+/* ===== Panel ===== */
+.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top .tb{font-weight:700;margin-right:auto;white-space:nowrap}
+.top .tb small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.top select{width:auto;min-width:150px;height:44px;padding:0 12px;background:var(--soft);border:0;font-weight:500}
+.top .new{display:none}
+.main{max-width:1240px;margin:0 auto;padding:12px 12px 150px}
+.cols{display:grid;gap:12px}
+.card{background:var(--panel);border-radius:16px;padding:14px}
+.calhead{display:flex;align-items:center;gap:8px}
+.calhead b{flex:1;text-align:center;font-size:17px}
+.nav{width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);font-size:22px;color:var(--blue)}
+.hoy{height:44px;border:0;border-radius:12px;background:var(--soft);color:var(--blue);font-weight:700;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:10px}
+.dow{text-align:center;color:var(--muted);font-size:13px;padding:4px 0 6px}
+.day{border:0;background:none;height:54px;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px}
+.day .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.day.out .n{color:var(--muted);opacity:.5}
+.day.today .n{box-shadow:inset 0 0 0 1.5px var(--blue);font-weight:700}
+.day.on .n{background:var(--blue);color:#fff}
+.day.closed .n{color:var(--muted)}
+.dots{display:flex;gap:3px;height:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.dots i.a{background:var(--amber)}.dots i.r{background:var(--red)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px;padding:0 4px}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--c)}
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.counts{display:flex;gap:6px;flex-wrap:wrap}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;width:100%;text-align:left;background:var(--bg);border:0;border-left:4px solid var(--blue);border-radius:12px;padding:12px}
+.item.st-amber{border-left-color:var(--amber)}.item.st-green{border-left-color:var(--green)}.item.st-gray{border-left-color:var(--line);opacity:.6}.item.st-red{border-left-color:var(--red)}
+.item.blk{border-left-color:var(--red);background:#fbf0f0}
+.item .t{font-weight:700;font-size:17px;white-space:nowrap}
+.item .t small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.item .who{font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:30px 16px;border:1px dashed var(--line);border-radius:14px}
+.fab{position:fixed;right:16px;bottom:84px;z-index:6;border-radius:999px;padding:15px 22px;box-shadow:0 8px 22px rgba(20,50,90,.28);font-size:16px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tab,.stab{border:0;background:none;padding:10px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:13px;min-height:62px;position:relative}
+.tab svg{width:24px;height:24px}
+.tab.on,.stab.on{color:var(--blue);font-weight:700}
+.sidetabs{display:none;gap:4px}
+.stab{flex-direction:row;min-height:44px;padding:0 12px;border-radius:10px;gap:6px}
+.stab.on{background:var(--soft)}
+.badge{position:absolute;top:4px;right:20%;padding:0 6px}
+.stab .badge{position:static}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}.calcard{position:sticky;top:76px}.top .new{display:inline-flex}.fab,.tabbar{display:none!important}.sidetabs{display:flex}.main{padding-bottom:40px}}
+.search{height:50px;border:0;background:var(--panel);border-radius:14px;padding:0 16px;margin-bottom:10px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:0;background:var(--panel);border-radius:14px;padding:14px;text-align:left;margin-bottom:8px}
+.prow .n{font-weight:600}.prow .s{font-size:13px;color:var(--muted)}
+dl.d{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0;font-size:15px}
+dl.d dt{color:var(--muted)}dl.d dd{margin:0;overflow-wrap:anywhere}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.acts .full{grid-column:1/-1}
+.sec{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:16px 0 6px}
+.hist{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:12px;padding:4px}
+.seg button{border:0;background:none;border-radius:9px;padding:10px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--panel);color:var(--blue)}
+.results{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.results button{border:0;background:var(--bg);border-radius:10px;padding:10px 12px;text-align:left}
+.picked{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:6px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--ink);font-size:15px;margin-top:12px}
+.chk input{width:22px;height:22px;flex:none}
+.warnbox{background:#f8ecd9;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.banner{max-width:1240px;margin:10px auto 0;padding:10px 14px;border-radius:12px;background:#f8ecd9;font-size:14px}
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);width:min(560px,100vw);max-height:92vh;border-radius:20px}
+dialog::backdrop{background:rgba(10,25,40,.45)}
+@media(max-width:600px){dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:20px 20px 0 0;max-height:94vh}}
+.sheet{padding:18px 18px calc(18px + env(safe-area-inset-bottom));overflow:auto;max-height:92vh}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.x{width:40px;height:40px;border:0;border-radius:50%;background:var(--soft);font-size:20px;color:var(--muted)}
+.foot{display:flex;gap:8px;margin-top:18px}.foot .btn{flex:1}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .18s ease-out}@keyframes up{from{transform:translateY(16px);opacity:.6}}}
+</style>
+</head>
+<body>
+
+<!-- ===================== PACIENTES ===================== -->
+<section id="vPaciente">
+  <header class="site-top"><div class="wrap">
+    <div class="brand">Dra. Carolina Mendes<small>Médica flebóloga</small></div>
+    <a class="prolink" href="#profesional">Acceso profesional</a>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Piernas sanas, livianas y sin arañitas.</h1>
+      <p>Diagnóstico y tratamiento de várices, arañitas vasculares y retención de líquidos. Elegí tu tratamiento, el día y el horario, y reservá en pocos pasos. Atención solo por la tarde.</p>
+      <a class="btn" href="#reservar">Sacar turno</a>
+    </section>
+
+    <section class="book" id="reservar">
+      <h2>Sacar turno</h2>
+      <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+      <div class="step" id="p1">
+        <h3>1. ¿Qué tratamiento necesitás?</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:14px">Si es tu primera vez, empezá por la consulta.</p>
+        <div class="services" id="svcList"><div class="muted">Cargando…</div></div>
+      </div>
+
+      <div class="step hidden" id="p2">
+        <h3>2. Elegí día y horario</h3>
+        <div id="sedeWrap"><label>Sede</label><div class="chips" id="sedeChips"></div></div>
+        <label>Día</label>
+        <div class="days" id="dayChips"></div>
+        <label>Horario <span class="muted" id="slotInfo" style="font-weight:500"></span></label>
+        <div class="slots" id="slotGrid"></div>
+        <p class="muted hidden" id="noSlots" style="font-size:14px">No quedan horarios libres ese día. Probá con otro.</p>
+      </div>
+
+      <div class="step hidden" id="p3">
+        <h3>3. Tus datos</h3>
+        <form id="datosForm" autocomplete="on">
+          <div class="two st"><div><label for="pNombre">Nombre</label><input id="pNombre" autocomplete="given-name" required></div><div><label for="pApellido">Apellido</label><input id="pApellido" autocomplete="family-name" required></div></div>
+          <div class="two st"><div><label for="pDni">DNI</label><input id="pDni" inputmode="numeric" placeholder="Sin puntos" required></div><div><label for="pTel">Número de celular</label><input id="pTel" type="tel" autocomplete="tel" placeholder="Ej: 11 2345 6789" required></div></div>
+          <label for="pMail">Gmail</label><input id="pMail" type="email" autocomplete="email" placeholder="tunombre@gmail.com" required>
+          <label for="pCom">Comentario (opcional)</label><textarea id="pCom" rows="2"></textarea>
+          <input id="pWeb" name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        </form>
+      </div>
+
+      <div class="step hidden" id="p4">
+        <h3>4. Seña y confirmación</h3>
+        <div class="summary" id="resumen"></div>
+        <div class="pay">
+          <div>Seña para reservar</div>
+          <div class="amount" id="senaAmt">$20.000</div>
+          <div>Transferí a este alias<span id="titularTxt"></span>:</div>
+          <div class="alias"><code id="aliasTxt"></code><button class="btn" type="button" id="copyAlias" style="min-height:38px;padding:8px 12px">Copiar</button></div>
+          <p class="muted" style="font-size:13px;margin:10px 0 0">La seña se descuenta del valor del tratamiento. El turno queda confirmado cuando recepción verifica la transferencia.</p>
+        </div>
+        <label for="pComp">Comprobante de la transferencia (obligatorio)</label>
+        <input id="pComp" type="file" accept="image/*,application/pdf">
+        <label class="chk"><input type="checkbox" id="pOk"> Ya transferí la seña.</label>
+      </div>
+
+      <div class="step hidden done" id="p5">
+        <div class="ok">✓</div>
+        <h2>¡Listo! Tu turno quedó reservado</h2>
+        <div class="summary" id="okResumen" style="text-align:left;max-width:440px;margin:14px auto"></div>
+        <p class="muted" style="max-width:44ch;margin:0 auto">Recepción va a verificar la seña y te va a escribir por WhatsApp para confirmar.</p>
+        <button class="btn ghost" type="button" id="otroTurno" style="margin-top:16px">Sacar otro turno</button>
+      </div>
+
+      <p class="err hidden" id="pErr"></p>
+      <div class="navrow" id="pNav">
+        <button class="btn ghost" type="button" id="pBack">Volver</button>
+        <button class="btn" type="button" id="pNext" disabled>Continuar</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site"><div class="wrap">© <span id="yr"></span> Dra. Carolina Mendes · Flebología</div></footer>
+</section>
+
+<!-- ===================== LOGIN PROFESIONAL ===================== -->
+<section id="vLogin" class="hidden">
+  <div class="lcard">
+    <h1 style="font-size:24px">Acceso profesional</h1>
+    <p class="muted" style="margin:6px 0 0">Agenda del consultorio · Dra. Carolina Mendes</p>
+    <div class="roles">
+      <button class="role on" data-r="recepcion" type="button">Recepción</button>
+      <button class="role" data-r="doctora" type="button">Dra. Mendes</button>
+    </div>
+    <form id="loginForm">
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" autocomplete="current-password">
+      <div class="err hidden" id="loginErr"></div>
+      <button class="btn" style="width:100%;margin-top:14px" id="loginBtn">Entrar</button>
+    </form>
+    <a href="#" class="muted" style="display:block;margin-top:14px;font-size:14px">← Volver a la página de pacientes</a>
+  </div>
+</section>
+
+<!-- ===================== PANEL ===================== -->
+<section id="vPanel" class="hidden">
+  <header class="top">
+    <div class="tb">Agenda<small id="whoami"></small></div>
+    <div class="sidetabs">
+      <button class="stab on" data-v="vAgenda">Agenda</button>
+      <button class="stab" data-v="vAvi">Avisos <span class="pill amber hidden badge avBadge"></span></button>
+      <button class="stab" data-v="vPac">Pacientes</button>
+      <button class="stab" data-v="vCfg">Configuración</button>
+    </div>
+    <select id="sedeFilter" aria-label="Filtrar por sede"></select>
+    <button class="btn new" id="newTop">+ Nuevo turno</button>
+  </header>
+  <div id="banner" class="banner hidden"></div>
+  <main class="main">
+    <section id="vAgenda" class="cols">
+      <div class="card calcard">
+        <div class="calhead">
+          <button class="hoy" id="hoyBtn">Hoy</button>
+          <button class="nav" id="prev" aria-label="Mes anterior">‹</button>
+          <b id="monthTitle"></b>
+          <button class="nav" id="next" aria-label="Mes siguiente">›</button>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="legend"><span style="--c:var(--green)">Confirmado</span><span style="--c:var(--amber)">Pendiente de seña</span><span style="--c:var(--red)">Bloqueado</span></div>
+      </div>
+      <div class="card">
+        <div class="dayhead">
+          <div><h2 id="dayTitle"></h2><div class="counts" id="dayCounts" style="margin-top:4px"></div></div>
+          <button class="btn ghost" id="blockBtn">Bloquear horario</button>
+        </div>
+        <div class="list" id="dayList"></div>
+      </div>
+    </section>
+
+    <section id="vAvi" class="hidden" style="max-width:720px;margin:0 auto">
+      <h1 style="font-size:22px">Avisos</h1>
+      <p class="muted" style="margin:4px 2px 12px;font-size:14px">Cada botón abre WhatsApp con el mensaje armado: revisalo y tocá enviar. Queda marcado como enviado.</p>
+      <h2 style="font-size:17px;margin:8px 0">Reservas de la página por verificar</h2>
+      <div class="list" id="avWeb"></div>
+      <h2 style="font-size:17px;margin:22px 0 8px" id="avHoyT">Hoy</h2>
+      <div class="list" id="avHoy"></div>
+      <h2 style="font-size:17px;margin:22px 0 8px" id="avManT">Mañana</h2>
+      <div class="list" id="avMan"></div>
+    </section>
+
+    <section id="vPac" class="hidden" style="max-width:720px;margin:0 auto">
+      <div class="dayhead"><h1 style="font-size:22px">Pacientes</h1><button class="btn ghost" id="newPacBtn">+ Paciente</button></div>
+      <input class="search" id="q" type="search" placeholder="Buscar por nombre, apellido o teléfono">
+      <div id="pacList"></div>
+    </section>
+
+    <section id="vCfg" class="hidden" style="max-width:720px;margin:0 auto">
+      <h1 style="font-size:22px;margin-bottom:10px">Configuración</h1>
+      <form id="cfgForm" class="card">
+        <div class="sec" style="margin-top:0">Seña</div>
+        <div class="two"><div><label for="cSena">Monto de la seña ($)</label><input id="cSena" type="number" min="0" step="500" inputmode="numeric"></div><div><label for="cAlias">Alias para transferir</label><input id="cAlias"></div></div>
+        <label for="cTitular">Titular de la cuenta</label><input id="cTitular">
+        <div class="sec">Horario de atención (tarde)</div>
+        <div class="two"><div><label for="cDesde">Desde</label><input id="cDesde" type="time" step="900"></div><div><label for="cHasta">Hasta</label><input id="cHasta" type="time" step="900"></div></div>
+        <label>Días de atención</label><div id="cDias" class="chips"></div>
+        <label for="cAnt">Los pacientes pueden reservar hasta (días hacia adelante)</label><input id="cAnt" type="number" min="7" max="365">
+        <div class="sec">Sedes</div>
+        <label for="cSedes">Una por línea: nombre — dirección</label><textarea id="cSedes" rows="3"></textarea>
+        <div class="sec">Servicios (se muestran en la página)</div>
+        <label for="cServ">Uno por línea: nombre | minutos | precio (vacío = «Consultar»)</label><textarea id="cServ" rows="5"></textarea>
+        <div class="foot"><button class="btn" id="cfgSave">Guardar configuración</button></div>
+      </form>
+      <div class="card" style="margin-top:12px">
+        <div class="sec" style="margin-top:0">Sesión</div>
+        <p style="margin:0 0 10px" id="sessInfo"></p>
+        <div class="acts" style="margin-top:0"><a class="btn ghost" href="#" target="_blank" rel="noopener">Ver página de pacientes</a><button class="btn ghost" id="logout">Cerrar sesión</button></div>
+      </div>
+    </section>
+  </main>
+  <button class="btn fab" id="fab">+ Nuevo turno</button>
+  <nav class="tabbar">
+    <button class="tab on" data-v="vAgenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Agenda</button>
+    <button class="tab" data-v="vAvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>Avisos<span class="pill amber hidden badge avBadge"></span></button>
+    <button class="tab" data-v="vPac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Pacientes</button>
+    <button class="tab" data-v="vCfg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Configuración</button>
+  </nav>
+</section>
+
+<dialog id="dDet"><div class="sheet" id="detBody"></div></dialog>
+
+<dialog id="dTurno"><form class="sheet" id="tForm">
+  <div class="shead"><h2 id="tTitle">Nuevo turno</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
+  <div id="pacBlock">
+    <div class="seg" id="pacSeg"><button type="button" data-m="existente" class="on">Paciente existente</button><button type="button" data-m="nuevo">Paciente nuevo</button></div>
+    <div id="pacExist">
+      <input id="tBuscar" type="search" placeholder="Buscar por nombre, apellido o teléfono" style="margin-top:10px" autocomplete="off">
+      <div class="results" id="tResults"></div>
+      <div class="picked hidden" id="tPicked"><div><b id="tPickedName"></b><div class="muted" id="tPickedTel" style="font-size:13px"></div></div><button type="button" class="btn ghost" id="tUnpick" style="min-height:36px;padding:6px 12px">Cambiar</button></div>
+    </div>
+    <div id="pacNew" class="hidden">
+      <div class="two"><div><label for="nNombre">Nombre</label><input id="nNombre"></div><div><label for="nApellido">Apellido</label><input id="nApellido"></div></div>
+      <div class="two"><div><label for="nTel">Teléfono (WhatsApp)</label><input id="nTel" type="tel"></div><div><label for="nDni">DNI</label><input id="nDni" inputmode="numeric"></div></div>
+      <label for="nMail">Email (opcional)</label><input id="nMail" type="email">
+    </div>
+  </div>
+  <div class="two"><div><label for="tServ">Servicio</label><select id="tServ"></select></div><div><label for="tSede">Sede</label><select id="tSede"></select></div></div>
+  <div class="two"><div><label for="tFecha">Fecha</label><input id="tFecha" type="date"></div><div><label for="tDur">Duración</label><select id="tDur"></select></div></div>
+  <label>Hora <span id="tHoraSel" class="pill" style="margin-left:6px"></span></label>
+  <div class="slots" id="tSlots"></div>
+  <div id="tClosed" class="warnbox hidden"></div>
+  <label class="chk"><input type="checkbox" id="tReqSena" checked> Requiere seña</label>
+  <div class="two" id="senaRow"><div><label for="tSenaMonto">Monto ($)</label><input id="tSenaMonto" type="number" min="0" step="500" inputmode="numeric"></div><div><label for="tSenaEst">Estado de la seña</label><select id="tSenaEst"><option value="pendiente">Pendiente</option><option value="recibida">Recibida</option></select></div></div>
+  <label for="tNotas">Notas</label><textarea id="tNotas" rows="2"></textarea>
+  <div class="err hidden" id="tErr"></div>
+  <div class="foot"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn" id="tSave">Guardar turno</button></div>
+</form></dialog>
+
+<dialog id="dBlk"><form class="sheet" id="bForm">
+  <div class="shead"><h2 id="bTitle">Bloquear horario</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
+  <label for="bFecha">Fecha</label><input id="bFecha" type="date">
+  <label class="chk"><input type="checkbox" id="bTodo"> Toda la tarde</label>
+  <div class="two" id="bHoras"><div><label for="bDesde">Desde</label><input id="bDesde" type="time" step="900"></div><div><label for="bHasta">Hasta</label><input id="bHasta" type="time" step="900"></div></div>
+  <label for="bMotivo">Motivo</label><input id="bMotivo" placeholder="Ej: congreso, trámite, vacaciones">
+  <div class="err hidden" id="bErr"></div>
+  <div class="foot"><button type="button" class="btn danger hidden" id="bDel">Quitar bloqueo</button><button class="btn" id="bSave">Guardar bloqueo</button></div>
+</form></dialog>
+
+<dialog id="dPac"><div class="sheet" id="pacBody"></div></dialog>
+<dialog id="dPacEdit"><form class="sheet" id="peForm">
+  <div class="shead"><h2 id="peTitle">Paciente</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
+  <div class="two"><div><label for="peNombre">Nombre</label><input id="peNombre"></div><div><label for="peApellido">Apellido</label><input id="peApellido"></div></div>
+  <div class="two"><div><label for="peTel">Teléfono</label><input id="peTel" type="tel"></div><div><label for="peDni">DNI</label><input id="peDni" inputmode="numeric"></div></div>
+  <label for="peMail">Email</label><input id="peMail" type="email">
+  <label for="peNotas">Notas</label><textarea id="peNotas" rows="2"></textarea>
+  <div class="err hidden" id="peErr"></div>
+  <div class="foot"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn">Guardar</button></div>
+</form></dialog>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+{
+/* ================= utilidades ================= */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parseISO = s => { const [y,m,d] = String(s).split("-").map(Number); return new Date(y,(m||1)-1,d||1); };
+const toMin = h => { const [a,b] = String(h||"0:0").split(":").map(Number); return a*60+(b||0); };
+const fromMin = m => pad(Math.floor(m/60))+":"+pad(m%60);
+const el = (t,c,x) => { const e = document.createElement(t); if(c) e.className = c; if(x!=null) e.textContent = x; return e; };
+const money = n => "$" + Math.round(Number(n)||0).toLocaleString("es-AR");
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const fLarga = s => parseISO(s).toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});
+const fCorta = s => parseISO(s).toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"});
+const norm = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const ls = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ v==null ? localStorage.removeItem(k) : localStorage.setItem(k,v); }catch(e){} } };
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.remove("hidden"); clearTimeout(toast.h); toast.h = setTimeout(()=>t.classList.add("hidden"), 2800); }
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if(e.target === d) d.close(); }));
+$("yr").textContent = new Date().getFullYear();
+
+/* ================= ruteo ================= */
+let token = ls.get("panel_token"), rol = ls.get("panel_rol");
+function route(){
+  const pro = location.hash === "#profesional";
+  $("vPaciente").classList.toggle("hidden", pro);
+  $("vLogin").classList.toggle("hidden", !pro || !!token);
+  $("vPanel").classList.toggle("hidden", !pro || !token);
+  if(pro && token) startPanel(); else stopPanel();
+  if(!pro && !pubCfg) loadPublic();
+}
+addEventListener("hashchange", route);
+
+/* =========================================================
+   PACIENTES: reserva online
+   ========================================================= */
+let pubCfg = null;
+const R = { step:1, serv:null, sede:null, fecha:null, hora:null, sending:false };
+async function loadPublic(){
+  try{
+    const r = await fetch("/api/public/config"); if(!r.ok) throw 0;
+    pubCfg = await r.json();
+    renderServicios();
+    $("senaAmt").textContent = money(pubCfg.sena);
+    $("aliasTxt").textContent = pubCfg.alias;
+    $("titularTxt").textContent = pubCfg.titular ? " (a nombre de " + pubCfg.titular + ")" : "";
+  }catch(e){ $("svcList").replaceChildren(el("div","err","No se pudo cargar la información. Recargá la página.")); }
+}
+function renderServicios(){
+  const box = $("svcList"); box.replaceChildren();
+  pubCfg.servicios.forEach(s => {
+    const b = el("button","svc" + (R.serv && R.serv.nombre===s.nombre ? " on" : "")); b.type = "button";
+    b.append(el("b",null,s.nombre), el("span","muted", s.min + " minutos"), el("span","price", s.precio ? money(s.precio) : "Consultar"));
+    b.onclick = () => { R.serv = s; R.hora = null; renderServicios(); setStep(2); };
+    box.append(b);
+  });
+}
+function setStep(n, quiet){
+  R.step = n;
+  for(let i=1;i<=5;i++) $("p"+i).classList.toggle("hidden", i!==n);
+  document.querySelectorAll(".steps i").forEach((x,i) => x.classList.toggle("on", i < Math.min(n,4)));
+  $("pNav").classList.toggle("hidden", n===5);
+  $("pBack").classList.toggle("hidden", n===1);
+  $("pNext").classList.toggle("hidden", n===1);
+  $("pNext").textContent = n===4 ? "Confirmar reserva" : "Continuar";
+  $("pErr").classList.add("hidden");
+  if(n===2) renderDiaSede();
+  if(n===4) renderResumen();
+  checkNext();
+  if(!quiet) $("reservar").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function proximosDias(){
+  const out = [], d = parseISO(pubCfg.hoy || iso(new Date()));
+  for(let i=0; i<=(pubCfg.diasAnticipacion||60) && out.length<30; i++){ const x = new Date(d); x.setDate(d.getDate()+i); if(pubCfg.dias.includes(x.getDay())) out.push(iso(x)); }
+  return out;
+}
+function renderDiaSede(){
+  const sedes = pubCfg.sedes || [];
+  $("sedeWrap").classList.toggle("hidden", sedes.length < 2);
+  if(!R.sede || !sedes.some(s => s.nombre===R.sede)) R.sede = sedes[0] ? sedes[0].nombre : "";
+  const sc = $("sedeChips"); sc.replaceChildren();
+  sedes.forEach(s => { const b = el("button","chip" + (s.nombre===R.sede ? " on" : ""), s.nombre + (s.dir ? " · " + s.dir : "")); b.type="button"; b.onclick = () => { R.sede = s.nombre; renderDiaSede(); }; sc.append(b); });
+  const dias = proximosDias();
+  if(!R.fecha || !dias.includes(R.fecha)) R.fecha = dias[0];
+  const dc = $("dayChips"); dc.replaceChildren();
+  dias.forEach(f => { const d = parseISO(f); const b = el("button","dchip" + (f===R.fecha ? " on" : "")); b.type = "button";
+    b.append(el("small",null,d.toLocaleDateString("es-AR",{weekday:"short"}).replace(".","")), el("b",null,d.getDate()), el("small",null,d.toLocaleDateString("es-AR",{month:"short"}).replace(".","")));
+    b.onclick = () => { R.fecha = f; R.hora = null; renderDiaSede(); }; dc.append(b); });
+  loadSlots();
+}
+let slotReq = 0;
+async function loadSlots(){
+  const g = $("slotGrid"); g.replaceChildren(el("span","muted","Buscando horarios…")); $("noSlots").classList.add("hidden");
+  if(!R.fecha){ g.replaceChildren(); return; }
+  $("slotInfo").textContent = "· " + fLarga(R.fecha);
+  const my = ++slotReq;
+  try{
+    const r = await fetch("/api/public/slots?fecha=" + R.fecha + "&dur=" + R.serv.min); const j = await r.json();
+    if(my !== slotReq) return;
+    g.replaceChildren();
+    if(!j.slots || !j.slots.length){ $("noSlots").classList.remove("hidden"); R.hora = null; checkNext(); return; }
+    if(R.hora && !j.slots.includes(R.hora)) R.hora = null;
+    j.slots.forEach(h => { const b = el("button","slot" + (h===R.hora ? " on" : ""), h); b.type = "button"; b.onclick = () => { R.hora = h; g.querySelectorAll(".slot").forEach(x => x.classList.toggle("on", x===b)); checkNext(); }; g.append(b); });
+  }catch(e){ g.replaceChildren(el("span","err","No se pudieron cargar los horarios.")); }
+  checkNext();
+}
+function datosOk(){ return $("pNombre").value.trim() && $("pApellido").value.trim() && $("pDni").value.replace(/\D/g,"").length>=7 && $("pTel").value.replace(/\D/g,"").length>=8 && /^\S+@\S+\.\S+$/.test($("pMail").value.trim()); }
+function checkNext(){
+  const ok = R.step===2 ? !!R.hora : R.step===3 ? datosOk() : R.step===4 ? ($("pComp").files.length>0 && $("pOk").checked && !R.sending) : false;
+  $("pNext").disabled = !ok;
+}
+["pNombre","pApellido","pDni","pTel","pMail"].forEach(id => $(id).addEventListener("input", checkNext));
+["pComp","pOk"].forEach(id => $(id).addEventListener("change", checkNext));
+function resumenEn(box, t){
+  box.replaceChildren();
+  const dl = el("dl","d"); dl.style.margin = "0";
+  [["Tratamiento",t.servicio],["Día",cap(fLarga(t.fecha))],["Hora",t.hora + " hs"],["Sede",t.sede],["Seña",money(t.sena)]].forEach(([k,v]) => { if(v){ dl.append(el("dt",null,k), el("dd",null,v)); } });
+  box.append(dl);
+}
+function renderResumen(){ resumenEn($("resumen"), {servicio:R.serv.nombre, fecha:R.fecha, hora:R.hora, sede:(pubCfg.sedes||[]).length>1 ? R.sede : "", sena:pubCfg.sena}); }
+$("pBack").onclick = () => setStep(Math.max(1, R.step-1));
+$("pNext").onclick = async () => {
+  if(R.step < 4) return setStep(R.step+1);
+  const f = $("pComp").files[0];
+  if(f && f.size > 4.5*1024*1024){ showPErr("El comprobante es muy pesado (máximo 4,5 MB). Probá con una captura de pantalla."); return; }
+  const fd = new FormData();
+  fd.append("servicio", R.serv.nombre); fd.append("sede", R.sede); fd.append("fecha", R.fecha); fd.append("hora", R.hora);
+  fd.append("nombre", $("pNombre").value.trim()); fd.append("apellido", $("pApellido").value.trim()); fd.append("dni", $("pDni").value.trim());
+  fd.append("telefono", $("pTel").value.trim()); fd.append("email", $("pMail").value.trim()); fd.append("comentario", $("pCom").value.trim());
+  fd.append("web", $("pWeb").value); fd.append("comprobante", f);
+  R.sending = true; checkNext(); $("pNext").textContent = "Enviando…";
+  try{
+    const r = await fetch("/api/public/reservar", {method:"POST", body:fd}); const j = await r.json().catch(()=>({}));
+    if(!r.ok){
+      showPErr(j.error || "No se pudo reservar. Probá de nuevo.");
+      if(r.status===409){ R.hora = null; setTimeout(() => setStep(2), 1600); }
+      return;
+    }
+    resumenEn($("okResumen"), {...j.turno, sede:(pubCfg.sedes||[]).length>1 ? j.turno.sede : ""});
+    setStep(5);
+  }catch(e){ showPErr("No hay conexión. Revisá internet y probá de nuevo."); }
+  finally{ R.sending = false; $("pNext").textContent = "Confirmar reserva"; checkNext(); }
+};
+function showPErr(m){ $("pErr").textContent = m; $("pErr").classList.remove("hidden"); }
+$("copyAlias").onclick = async () => { try{ await navigator.clipboard.writeText($("aliasTxt").textContent); $("copyAlias").textContent = "¡Copiado!"; }catch(e){ $("copyAlias").textContent = "Copialo a mano"; } setTimeout(()=>$("copyAlias").textContent="Copiar", 1800); };
+$("otroTurno").onclick = () => { R.serv = null; R.hora = null; $("pComp").value = ""; $("pOk").checked = false; renderServicios(); setStep(1); };
+
+/* =========================================================
+   PROFESIONAL: login
+   ========================================================= */
+let rolSel = "recepcion";
+document.querySelectorAll(".role").forEach(b => b.onclick = () => { rolSel = b.dataset.r; document.querySelectorAll(".role").forEach(x => x.classList.toggle("on", x===b)); $("clave").focus(); });
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("loginBtn").disabled = true; $("loginErr").classList.add("hidden");
+  try{
+    const r = await fetch("/api/login", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({rol:rolSel, clave:$("clave").value})});
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok){ $("loginErr").textContent = j.error || "No se pudo entrar."; $("loginErr").classList.remove("hidden"); return; }
+    token = j.token; rol = j.rol; ls.set("panel_token", token); ls.set("panel_rol", rol); $("clave").value = "";
+    route();
+  }catch(e){ $("loginErr").textContent = "No hay conexión."; $("loginErr").classList.remove("hidden"); }
+  finally{ $("loginBtn").disabled = false; }
+});
+function logout(msg){ token = null; rol = null; ls.set("panel_token", null); ls.set("panel_rol", null); route(); if(msg){ $("loginErr").textContent = msg; $("loginErr").classList.remove("hidden"); } }
+$("logout").onclick = () => logout();
+
+/* =========================================================
+   PROFESIONAL: datos y API
+   ========================================================= */
+const ROL = {recepcion:"Recepción", doctora:"Dra. Mendes"};
+let cfg = null, pacientes = [], turnos = [], bloqueos = [], hoySrv = iso(new Date());
+let view = new Date(); view.setDate(1);
+let sel = iso(new Date()), sede = "todas", curTab = "vAgenda", poll = null, started = false;
+
+async function api(path, opts={}){
+  const r = await fetch("/api/" + path, {...opts, headers:{...(opts.headers||{}), authorization:"Bearer " + token, ...(opts.body ? {"content-type":"application/json"} : {})}});
+  const j = await r.json().catch(()=>({}));
+  if(r.status===401){ logout(j.error || "Tu sesión venció. Volvé a entrar."); throw new Error("401"); }
+  if(!r.ok) throw new Error(j.error || "Error del servidor.");
+  return j;
+}
+async function op(payload){ const j = await api("panel/op", {method:"POST", body:JSON.stringify(payload)}); await load(); return j; }
+async function load(){
+  try{
+    const j = await api("panel/data");
+    cfg = j.config; turnos = j.turnos; bloqueos = j.bloqueos; pacientes = j.pacientes; hoySrv = j.hoy || hoySrv;
+    $("banner").classList.add("hidden");
+    renderAll();
+    if($("dDet").open && curDet) openDet(curDet, true);
+  }catch(e){ if(e.message!=="401"){ $("banner").textContent = "No se pudo actualizar la agenda: " + e.message; $("banner").classList.remove("hidden"); } }
+}
+function startPanel(){
+  $("whoami").textContent = ROL[rol] + " · Dra. Carolina Mendes";
+  $("sessInfo").textContent = "Sesión iniciada como " + ROL[rol] + ".";
+  if(!started){ started = true; load(); }
+  clearInterval(poll); poll = setInterval(() => { if(!document.hidden && !$("dTurno").open && !$("dBlk").open && !$("dPacEdit").open) load(); }, 30000);
+}
+function stopPanel(){ clearInterval(poll); started = false; }
+document.addEventListener("visibilitychange", () => { if(!document.hidden && token && location.hash==="#profesional") load(); });
+
+/* ---------- reglas ---------- */
+function estado(t){
+  if(t.estado==="cancelado") return ["Cancelado","gray"];
+  if(t.estado==="asistio") return ["Asistió","green"];
+  if(t.estado==="ausente") return ["Ausente","red"];
+  if(t.requiereSena && t.senaEstado!=="recibida") return ["Pendiente de seña","amber"];
+  return ["Confirmado","green"];
+}
+const activo = t => t.estado!=="cancelado";
+const pacNombre = p => p ? ((p.nombre||"")+" "+(p.apellido||"")).trim() : "";
+const pacById = id => pacientes.find(p => p.id===id);
+const manana = () => { const d = parseISO(hoySrv); d.setDate(d.getDate()+1); return iso(d); };
+const diaAtiende = f => (cfg.dias||[]).includes(parseISO(f).getDay());
+function choques(fecha, ini, dur, excluirId){
+  const fin = ini + dur, out = [];
+  turnos.forEach(t => { if(t.fecha===fecha && activo(t) && t.id!==excluirId){ const a = toMin(t.hora), b = a + (Number(t.duracion)||30); if(ini < b && a < fin) out.push({tipo:"turno", t}); } });
+  bloqueos.forEach(b => { if(b.fecha===fecha){ const a = toMin(b.desde), z = toMin(b.hasta); if(ini < z && a < fin) out.push({tipo:"bloqueo", b}); } });
+  return out;
+}
+
+/* ---------- navegación ---------- */
+function showTab(v){
+  curTab = v;
+  ["vAgenda","vAvi","vPac","vCfg"].forEach(id => $(id).classList.toggle("hidden", id!==v));
+  document.querySelectorAll(".tab,.stab").forEach(t => t.classList.toggle("on", t.dataset.v===v));
+  $("fab").classList.toggle("hidden", v==="vCfg");
+  if(v==="vCfg") fillCfg();
+  scrollTo(0,0);
+}
+document.querySelectorAll(".tab,.stab").forEach(t => t.onclick = () => showTab(t.dataset.v));
+$("sedeFilter").onchange = () => { sede = $("sedeFilter").value; renderCal(); renderDay(); };
+$("hoyBtn").onclick = () => { sel = hoySrv; const d = parseISO(sel); view = new Date(d.getFullYear(), d.getMonth(), 1); renderCal(); renderDay(); };
+$("prev").onclick = () => { view = new Date(view.getFullYear(), view.getMonth()-1, 1); renderCal(); };
+$("next").onclick = () => { view = new Date(view.getFullYear(), view.getMonth()+1, 1); renderCal(); };
+$("fab").onclick = $("newTop").onclick = () => openTurno();
+$("blockBtn").onclick = () => openBlk();
+
+/* ---------- calendario ---------- */
+const enSede = t => sede==="todas" || t.sede===sede;
+function renderSedes(){
+  const f = $("sedeFilter"), cur = sede; f.replaceChildren(new Option("Todas las sedes","todas"));
+  (cfg.sedes||[]).forEach(s => f.append(new Option(s.nombre, s.nombre)));
+  f.value = [...f.options].some(o=>o.value===cur) ? cur : "todas"; sede = f.value;
+  f.classList.toggle("hidden", (cfg.sedes||[]).length < 2);
+}
+function renderCal(){
+  const y = view.getFullYear(), m = view.getMonth();
+  $("monthTitle").textContent = cap(view.toLocaleDateString("es-AR",{month:"long"})) + " " + y;
+  const g = $("grid"); g.replaceChildren();
+  ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].forEach(d => g.append(el("div","dow",d)));
+  const first = new Date(y,m,1), off = (first.getDay()+6)%7;
+  const weeks = Math.ceil((off + new Date(y,m+1,0).getDate())/7), start = new Date(y,m,1-off);
+  const byDay = {};
+  turnos.forEach(t => { if(activo(t) && enSede(t)){ const o = byDay[t.fecha] ||= {c:0,p:0}; estado(t)[1]==="amber" ? o.p++ : o.c++; } });
+  const blk = new Set(bloqueos.map(b => b.fecha));
+  for(let i=0;i<weeks*7;i++){
+    const d = new Date(start); d.setDate(start.getDate()+i); const k = iso(d);
+    const b = el("button","day"); b.type = "button";
+    if(d.getMonth()!==m) b.classList.add("out");
+    if(!diaAtiende(k)) b.classList.add("closed");
+    if(k===hoySrv) b.classList.add("today");
+    if(k===sel) b.classList.add("on");
+    b.append(el("span","n",d.getDate()));
+    const dots = el("span","dots"), o = byDay[k];
+    if(o){ if(o.c) dots.append(el("i")); if(o.p) dots.append(el("i","a")); }
+    if(blk.has(k)) dots.append(el("i","r"));
+    b.append(dots);
+    b.setAttribute("aria-label", fLarga(k) + (o ? ", " + (o.c+o.p) + " turnos" : "") + (blk.has(k) ? ", con horario bloqueado" : ""));
+    b.onclick = () => { sel = k; if(d.getMonth()!==m) view = new Date(d.getFullYear(), d.getMonth(), 1); renderCal(); renderDay(); if(innerWidth < 900) $("dayTitle").scrollIntoView({behavior:"smooth", block:"start"}); };
+    g.append(b);
+  }
+}
+function renderDay(){
+  $("dayTitle").textContent = sel===hoySrv ? "Hoy, " + fLarga(sel) : cap(fLarga(sel));
+  const ts = turnos.filter(t => t.fecha===sel && enSede(t)), bs = bloqueos.filter(b => b.fecha===sel);
+  const c = $("dayCounts"); c.replaceChildren();
+  const act = ts.filter(activo), pend = act.filter(t => estado(t)[1]==="amber").length;
+  if(act.length) c.append(el("span","pill", act.length + (act.length===1 ? " turno" : " turnos")));
+  if(pend) c.append(el("span","pill amber", pend + " pendiente" + (pend>1?"s":"") + " de seña"));
+  if(!diaAtiende(sel)) c.append(el("span","pill gray","Día sin atención"));
+  const items = [...ts.map(t => ({h:t.hora, t})), ...bs.map(b => ({h:b.desde, b}))].sort((a,b)=>a.h.localeCompare(b.h));
+  const box = $("dayList"); box.replaceChildren();
+  if(!items.length){ box.append(el("div","empty", "No hay turnos ni bloqueos este día." + (diaAtiende(sel) ? " Horario: " + cfg.desde + " a " + cfg.hasta + "." : ""))); return; }
+  items.forEach(x => box.append(x.t ? itemTurno(x.t) : itemBlk(x.b)));
+}
+function itemTurno(t, conFecha){
+  const [lab, col] = estado(t);
+  const b = el("button","item st-"+col); b.type = "button";
+  const tm = el("div","t", t.hora); tm.append(el("small",null, conFecha ? fCorta(t.fecha) : (t.duracion||30)+" min")); b.append(tm);
+  const body = el("div"); body.append(el("div","who", pacNombre(pacById(t.pacienteId)) || t.pacienteNombre || "Paciente"));
+  const meta = el("div","meta");
+  meta.append(el("span","pill "+col, lab));
+  if(t.origen==="web") meta.append(el("span","pill","Reserva web"));
+  meta.append(el("span",null, t.servicio + ((cfg.sedes||[]).length>1 ? " · " + t.sede : "")));
+  body.append(meta); b.append(body);
+  b.onclick = () => openDet(t.id);
+  return b;
+}
+function itemBlk(bl){
+  const b = el("button","item blk"); b.type = "button";
+  b.append(el("div","t", bl.desde));
+  const body = el("div"); body.append(el("div","who","Horario bloqueado hasta las " + bl.hasta));
+  const meta = el("div","meta"); meta.append(el("span","pill red", bl.motivo || "Sin atención")); body.append(meta);
+  b.append(body); b.onclick = () => openBlk(bl);
+  return b;
+}
+
+/* ---------- WhatsApp ---------- */
+function waUrl(tel, txt){
+  let d = String(tel||"").replace(/\D/g,""); if(!d) return null;
+  if(d.startsWith("0")) d = d.slice(1);
+  if(!d.startsWith("54")) d = "549" + d;
+  return "https://wa.me/" + d + "?text=" + encodeURIComponent(txt);
+}
+function sedeTxt(n){ const s = (cfg.sedes||[]).find(x => x.nombre===n); return s && s.dir ? n + " (" + s.dir + ")" : n; }
+function msg(tipo, t){
+  const p = pacById(t.pacienteId), nom = (p && p.nombre) || (t.pacienteNombre||"").split(" ")[0] || "";
+  const dia = t.fecha===hoySrv ? "hoy (" + fLarga(t.fecha) + ")" : t.fecha===manana() ? "mañana (" + fLarga(t.fecha) + ")" : "el " + fLarga(t.fecha);
+  const cuando = dia + " a las " + t.hora + " hs", s = sedeTxt(t.sede);
+  if(tipo==="sena") return "Hola " + nom + ", te escribimos del consultorio de la Dra. Carolina Mendes. Tenemos reservado para vos un turno de " + t.servicio + " " + cuando + " en " + s + ".\n\nPara confirmarlo necesitamos una seña de " + money(t.senaMonto) + ". Podés transferir al alias " + cfg.alias + (cfg.titular ? " (a nombre de " + cfg.titular + ")" : "") + " y enviarnos el comprobante por este medio.\n\nEl turno queda confirmado cuando recibimos la seña. ¡Gracias!";
+  if(tipo==="conf") return "Hola " + nom + ", recibimos tu seña. Tu turno de " + t.servicio + " con la Dra. Carolina Mendes quedó confirmado para " + cuando + " en " + s + ". ¡Te esperamos!";
+  return "Hola " + nom + ", te recordamos tu turno de " + t.servicio + " con la Dra. Carolina Mendes " + cuando + " en " + s + ". Si no podés asistir, avisanos por este medio. ¡Gracias!";
+}
+const AVISO = {sena:"senaEnviada", conf:"confEnviada", rec:"recEnviado"};
+function waBtn(t, tipo, txt, enabled){
+  const p = pacById(t.pacienteId), tel = (p && p.telefono) || t.telefono;
+  const sent = t.avisos && t.avisos[AVISO[tipo]];
+  const a = el("a","btn wa" + (enabled && tel ? "" : " off"), txt + (sent ? " ✓" : ""));
+  if(enabled && tel){ a.href = waUrl(tel, msg(tipo, t)); a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", () => { op({op:"updTurno", id:t.id, cambios:{avisos:{...(t.avisos||{}), [AVISO[tipo]]:new Date().toISOString()}}}).catch(()=>{}); }); }
+  return a;
+}
+const compUrl = id => "/api/panel/comprobante/" + encodeURIComponent(id) + "?t=" + encodeURIComponent(token);
+
+/* ---------- detalle de turno ---------- */
+let curDet = null;
+function openDet(id, refresh){
+  const t = turnos.find(x => x.id===id); if(!t){ if($("dDet").open) $("dDet").close(); return; } curDet = id;
+  const p = pacById(t.pacienteId), tel = (p && p.telefono) || t.telefono;
+  const [lab, col] = estado(t), B = $("detBody"), top = B.scrollTop; B.replaceChildren();
+  const h = el("div","shead"); h.append(el("h2",null, pacNombre(p) || t.pacienteNombre));
+  const x = el("button","x","×"); x.type="button"; x.setAttribute("aria-label","Cerrar"); x.onclick = () => $("dDet").close(); h.append(x); B.append(h);
+  const pills = el("div","meta"); pills.append(el("span","pill "+col, lab)); if(t.origen==="web") pills.append(el("span","pill","Reserva web")); B.append(pills);
+  const dl = el("dl","d");
+  [["Día", cap(fLarga(t.fecha))],["Hora", t.hora + " a " + fromMin(toMin(t.hora)+(Number(t.duracion)||30)) + " (" + (t.duracion||30) + " min)"],["Servicio", t.servicio],["Sede", sedeTxt(t.sede)],["Teléfono", tel],["Email", (p && p.email) || t.email],
+   ["Seña", t.requiereSena ? money(t.senaMonto) + " · " + (t.senaEstado==="recibida" ? "recibida" : "pendiente") : "No requiere"],["Notas", t.notas]]
+    .forEach(([k,v]) => { if(v) dl.append(el("dt",null,k), el("dd",null,v)); });
+  B.append(dl);
+  const pend = t.requiereSena && t.senaEstado!=="recibida", cancel = t.estado==="cancelado";
+  if(t.comprobante){ const a = el("a","btn ghost","Ver comprobante de la seña"); a.href = compUrl(t.id); a.target="_blank"; a.rel="noopener"; a.style.width="100%"; B.append(a); }
+  if(pend && !cancel) B.append(el("div","warnbox", t.comprobante ? "El paciente subió el comprobante. Verificá que la transferencia haya llegado y marcá la seña como recibida." : "Este turno no está confirmado: falta la seña. Enviá el pedido de seña y, cuando llegue, marcala como recibida."));
+  B.append(el("div","sec","WhatsApp"));
+  const wa = el("div","acts");
+  if(!cancel){
+    if(t.requiereSena && !t.comprobante) wa.append(waBtn(t,"sena","Pedir seña", pend));
+    wa.append(waBtn(t,"conf","Confirmación", !pend));
+    wa.append(waBtn(t,"rec","Recordatorio", !pend));
+  }
+  if(!tel) wa.append(el("p","muted full","Este paciente no tiene teléfono cargado."));
+  else if(pend && !cancel) wa.append(el("p","muted full","La confirmación y el recordatorio se habilitan cuando la seña está recibida."));
+  B.append(wa);
+  B.append(el("div","sec","Acciones"));
+  const ac = el("div","acts");
+  const btn = (txt, cls, fn) => { const b = el("button","btn "+cls, txt); b.type="button"; b.onclick = async () => { b.disabled = true; try{ await fn(); }finally{ b.disabled = false; } }; return b; };
+  const upd = async (cambios, accion) => { try{ await op({op:"updTurno", id:t.id, cambios, accion}); toast(accion); }catch(e){ toast(e.message); } };
+  if(!cancel){
+    if(pend) ac.append(btn("Seña recibida ✓","green full", () => upd({senaEstado:"recibida"}, "Seña recibida")));
+    else if(t.requiereSena) ac.append(btn("Volver a seña pendiente","ghost full", () => upd({senaEstado:"pendiente"}, "Seña marcada como pendiente")));
+    ac.append(btn("Reprogramar","ghost", () => { $("dDet").close(); openTurno(t, true); }));
+    ac.append(btn("Editar","ghost", () => { $("dDet").close(); openTurno(t); }));
+    if(t.estado!=="asistio") ac.append(btn("Asistió","ghost", () => upd({estado:"asistio"}, "Marcado: asistió")));
+    if(t.estado!=="ausente") ac.append(btn("No vino","ghost", () => upd({estado:"ausente"}, "Marcado: ausente")));
+    if(t.estado==="asistio"||t.estado==="ausente") ac.append(btn("Quitar asistencia","ghost", () => upd({estado:"activo"}, "Asistencia quitada")));
+    let armed = false;
+    const cb = el("button","btn danger full","Cancelar turno"); cb.type = "button";
+    cb.onclick = () => { if(!armed){ armed = true; cb.textContent = "Tocá de nuevo para cancelar"; setTimeout(()=>{ armed=false; cb.textContent="Cancelar turno"; }, 3000); return; } upd({estado:"cancelado"}, "Turno cancelado"); };
+    ac.append(cb);
+  } else ac.append(btn("Reactivar turno","ghost full", () => upd({estado:"activo"}, "Turno reactivado")));
+  B.append(ac);
+  if(p){ const pl = el("button","btn ghost","Ver ficha del paciente"); pl.type="button"; pl.style.cssText = "margin-top:8px;width:100%"; pl.onclick = () => { $("dDet").close(); openPac(p.id); }; B.append(pl); }
+  if(t.historial && t.historial.length){
+    B.append(el("div","sec","Historial"));
+    const hs = el("div","hist");
+    t.historial.slice(-8).reverse().forEach(hh => hs.append(el("div",null, new Date(hh.en).toLocaleString("es-AR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) + " · " + hh.accion + (hh.por ? " (" + (ROL[hh.por] || (hh.por==="paciente" ? "paciente" : hh.por)) + ")" : ""))));
+    B.append(hs);
+  }
+  if(!$("dDet").open) $("dDet").showModal(); else if(refresh) B.scrollTop = top;
+}
+
+/* ---------- formulario de turno ---------- */
+let tf = null;
+function fillServSede(){
+  const s = $("tServ"); s.replaceChildren(); (cfg.servicios||[]).forEach(v => s.append(new Option(v.nombre, v.nombre)));
+  const d = $("tSede"); d.replaceChildren(); (cfg.sedes||[]).forEach(v => d.append(new Option(v.nombre, v.nombre)));
+  const u = $("tDur"); u.replaceChildren(); [15,20,30,40,45,60,75,90].forEach(m => u.append(new Option(m+" min", m)));
+}
+function setPacMode(m){ document.querySelectorAll("#pacSeg button").forEach(b => b.classList.toggle("on", b.dataset.m===m)); $("pacExist").classList.toggle("hidden", m!=="existente"); $("pacNew").classList.toggle("hidden", m!=="nuevo"); tf.modo = m; }
+document.querySelectorAll("#pacSeg button").forEach(b => b.onclick = () => setPacMode(b.dataset.m));
+function pickPac(p){
+  tf.pacId = p ? p.id : null;
+  $("tPicked").classList.toggle("hidden", !p); $("tBuscar").classList.toggle("hidden", !!p); $("tResults").replaceChildren();
+  if(p){ $("tPickedName").textContent = pacNombre(p); $("tPickedTel").textContent = p.telefono || "Sin teléfono"; } else $("tBuscar").value = "";
+}
+$("tUnpick").onclick = () => { pickPac(null); $("tBuscar").focus(); };
+function buscarPac(q){
+  q = norm(q).trim(); const qd = q.replace(/\D/g,""); if(!q) return [];
+  return pacientes.filter(p => norm(pacNombre(p)).includes(q) || norm((p.apellido||"")+" "+(p.nombre||"")).includes(q) || (qd.length>=3 && (String(p.telefono||"").replace(/\D/g,"").includes(qd) || String(p.dni||"").includes(qd))));
+}
+$("tBuscar").addEventListener("input", () => {
+  const r = $("tResults"); r.replaceChildren();
+  const res = buscarPac($("tBuscar").value).slice(0,6);
+  res.forEach(p => { const b = el("button"); b.type="button"; b.append(el("b",null,pacNombre(p)), el("span","muted"," · " + (p.telefono||""))); b.onclick = () => pickPac(p); r.append(b); });
+  if($("tBuscar").value.trim() && !res.length){ const b = el("button",null,"No existe. Cargar como paciente nuevo →"); b.type="button"; b.onclick = () => { const parts = $("tBuscar").value.trim().split(/\s+/); setPacMode("nuevo"); $("nNombre").value = parts[0]||""; $("nApellido").value = parts.slice(1).join(" "); $("nTel").focus(); }; r.append(b); }
+});
+function renderSlots(){
+  const f = $("tFecha").value, dur = Number($("tDur").value)||30, box = $("tSlots"); box.replaceChildren();
+  const closed = $("tClosed"); closed.classList.add("hidden");
+  if(!f) return;
+  if(!diaAtiende(f)){ closed.textContent = "Ese día no hay atención. Elegí otro día o cambiá los días en Configuración."; closed.classList.remove("hidden"); }
+  let libres = 0;
+  for(let m=toMin(cfg.desde); m+dur<=toMin(cfg.hasta); m+=15){
+    const h = fromMin(m), b = el("button","slot", h); b.type = "button";
+    const ch = choques(f, m, dur, tf.id);
+    if(ch.length){ b.disabled = true; b.title = ch[0].tipo==="bloqueo" ? "Horario bloqueado" : "Ocupado"; } else libres++;
+    if(h===tf.hora && !ch.length) b.classList.add("on");
+    b.onclick = () => { tf.hora = h; renderSlots(); };
+    box.append(b);
+  }
+  if(tf.hora && choques(f, toMin(tf.hora), dur, tf.id).length) tf.hora = null;
+  $("tHoraSel").textContent = tf.hora ? tf.hora + " a " + fromMin(toMin(tf.hora)+dur) : "Elegí un horario";
+  if(!libres && diaAtiende(f)){ closed.textContent = "No quedan horarios libres para " + dur + " minutos ese día."; closed.classList.remove("hidden"); }
+}
+["tFecha","tDur"].forEach(id => $(id).addEventListener("change", renderSlots));
+$("tServ").addEventListener("change", () => { const s = (cfg.servicios||[]).find(v => v.nombre===$("tServ").value); if(s){ if(![...$("tDur").options].some(o=>Number(o.value)===s.min)) $("tDur").append(new Option(s.min+" min", s.min)); $("tDur").value = s.min; renderSlots(); } });
+$("tReqSena").addEventListener("change", () => $("senaRow").classList.toggle("hidden", !$("tReqSena").checked));
+function openTurno(t, reprog, pacPre){
+  fillServSede();
+  tf = {id: t ? t.id : null, reprog: !!reprog, pacId: t ? t.pacienteId : (pacPre ? pacPre.id : null), hora: t ? t.hora : null, modo:"existente"};
+  $("tTitle").textContent = reprog ? "Reprogramar turno" : t ? "Editar turno" : "Nuevo turno";
+  $("tSave").textContent = reprog ? "Guardar nuevo horario" : "Guardar turno";
+  $("pacBlock").classList.toggle("hidden", !!reprog);
+  setPacMode("existente");
+  ["nNombre","nApellido","nTel","nDni","nMail"].forEach(i => $(i).value = "");
+  pickPac(tf.pacId ? pacById(tf.pacId) : null);
+  const s0 = (cfg.servicios||[])[0] || {nombre:"",min:30};
+  if(t && ![...$("tServ").options].some(o=>o.value===t.servicio)) $("tServ").append(new Option(t.servicio, t.servicio));
+  $("tServ").value = t ? t.servicio : s0.nombre;
+  $("tSede").value = t ? t.sede : (sede!=="todas" ? sede : ((cfg.sedes||[])[0]||{}).nombre);
+  $("tFecha").value = t ? t.fecha : sel;
+  const dur = t ? Number(t.duracion) : s0.min;
+  if(![...$("tDur").options].some(o=>Number(o.value)===dur)) $("tDur").append(new Option(dur+" min", dur));
+  $("tDur").value = dur;
+  $("tReqSena").checked = t ? !!t.requiereSena : true;
+  $("tSenaMonto").value = t ? (t.senaMonto ?? cfg.sena) : cfg.sena;
+  $("tSenaEst").value = t ? (t.senaEstado==="recibida" ? "recibida" : "pendiente") : "pendiente";
+  $("senaRow").classList.toggle("hidden", !$("tReqSena").checked);
+  $("tNotas").value = t ? (t.notas||"") : "";
+  $("tErr").classList.add("hidden");
+  renderSlots();
+  $("dTurno").showModal();
+}
+function tErr(m){ $("tErr").textContent = m; $("tErr").classList.remove("hidden"); $("tErr").scrollIntoView({block:"nearest"}); }
+$("tForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const fecha = $("tFecha").value, dur = Number($("tDur").value)||30;
+  if(!fecha) return tErr("Elegí la fecha.");
+  if(!tf.hora) return tErr("Elegí un horario libre.");
+  const payload = { id: tf.id, reprog: tf.reprog, servicio:$("tServ").value, sede:$("tSede").value, fecha, hora:tf.hora, duracion:dur,
+    requiereSena:$("tReqSena").checked, senaMonto:Number($("tSenaMonto").value)||0, senaEstado:$("tSenaEst").value, notas:$("tNotas").value.trim() };
+  if(tf.reprog || (tf.modo==="existente" && tf.pacId)) payload.pacienteId = tf.pacId;
+  else if(tf.modo==="nuevo") payload.nuevoPaciente = {nombre:$("nNombre").value, apellido:$("nApellido").value, telefono:$("nTel").value, dni:$("nDni").value, email:$("nMail").value};
+  else return tErr("Elegí un paciente o cargá uno nuevo.");
+  $("tSave").disabled = true;
+  try{
+    const j = await op({op:"saveTurno", turno:payload});
+    sel = fecha; const d = parseISO(fecha); view = new Date(d.getFullYear(), d.getMonth(), 1);
+    $("dTurno").close(); showTab("vAgenda"); renderAll();
+    toast(tf.reprog ? "Turno reprogramado" : tf.id ? "Turno actualizado" : (payload.requiereSena && payload.senaEstado!=="recibida" ? "Turno guardado: pendiente de seña" : "Turno confirmado"));
+    openDet(j.id);
+  }catch(ex){ if(ex.message!=="401") tErr(ex.message); }
+  finally{ $("tSave").disabled = false; }
+});
+
+/* ---------- bloqueos ---------- */
+let bf = null;
+$("bTodo").addEventListener("change", () => $("bHoras").classList.toggle("hidden", $("bTodo").checked));
+function openBlk(b){
+  bf = b || null;
+  $("bTitle").textContent = b ? "Horario bloqueado" : "Bloquear horario";
+  $("bFecha").value = b ? b.fecha : sel;
+  const todo = b ? (b.desde===cfg.desde && b.hasta===cfg.hasta) : false;
+  $("bTodo").checked = todo; $("bHoras").classList.toggle("hidden", todo);
+  $("bDesde").value = b ? b.desde : cfg.desde; $("bHasta").value = b ? b.hasta : fromMin(Math.min(toMin(cfg.desde)+60, toMin(cfg.hasta)));
+  $("bMotivo").value = b ? (b.motivo||"") : "";
+  $("bDel").classList.toggle("hidden", !b); $("bErr").classList.add("hidden");
+  $("dBlk").showModal();
+}
+$("bForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const todo = $("bTodo").checked, bl = {id: bf ? bf.id : undefined, fecha:$("bFecha").value, desde: todo ? cfg.desde : $("bDesde").value, hasta: todo ? cfg.hasta : $("bHasta").value, motivo:$("bMotivo").value.trim()};
+  $("bSave").disabled = true;
+  try{ await op({op:"saveBloqueo", bloqueo:bl}); sel = bl.fecha; $("dBlk").close(); renderAll(); toast("Horario bloqueado"); }
+  catch(ex){ if(ex.message!=="401"){ $("bErr").textContent = ex.message; $("bErr").classList.remove("hidden"); } }
+  finally{ $("bSave").disabled = false; }
+});
+let bArmed = false;
+$("bDel").onclick = async () => {
+  if(!bArmed){ bArmed = true; $("bDel").textContent = "Tocá de nuevo"; setTimeout(()=>{ bArmed=false; $("bDel").textContent="Quitar bloqueo"; }, 3000); return; }
+  try{ await op({op:"delBloqueo", id:bf.id}); $("dBlk").close(); toast("Bloqueo quitado"); }catch(e){ toast(e.message); }
+};
+
+/* ---------- avisos ---------- */
+function avisoCard(t, tipoForzado){
+  const [lab, col] = estado(t), pend = col==="amber";
+  const tipo = tipoForzado || (pend ? "sena" : "rec"), sent = t.avisos && t.avisos[AVISO[tipo]];
+  const c = el("div","card");
+  const r = el("div","prow"); r.style.cssText = "padding:0;margin:0;background:none";
+  const l = el("div"); l.append(el("div","n", fCorta(t.fecha) + " · " + t.hora + " · " + (pacNombre(pacById(t.pacienteId)) || t.pacienteNombre)), el("div","s", t.servicio + ((cfg.sedes||[]).length>1 ? " · " + t.sede : "")));
+  r.append(l, el("span","pill "+col, lab)); c.append(r);
+  const a = el("div","acts");
+  if(tipoForzado==="verificar"){
+    if(t.comprobante){ const v = el("a","btn ghost","Ver comprobante"); v.href = compUrl(t.id); v.target="_blank"; v.rel="noopener"; a.append(v); }
+    const ok = el("button","btn green","Seña recibida ✓"); ok.type="button";
+    ok.onclick = async () => { ok.disabled = true; try{ await op({op:"updTurno", id:t.id, cambios:{senaEstado:"recibida"}, accion:"Seña recibida"}); toast("Seña recibida: ya podés mandar la confirmación"); }catch(e){ toast(e.message); ok.disabled = false; } };
+    a.append(ok);
+  } else {
+    a.append(waBtn(t, tipo, pend ? "Pedir seña" : "Recordatorio", true));
+    const v = el("button","btn ghost","Ver turno"); v.type = "button"; v.onclick = () => openDet(t.id); a.append(v);
+  }
+  c.append(a);
+  if(sent && tipoForzado!=="verificar") c.append(el("p","muted", (pend ? "Pedido de seña enviado " : "Recordatorio enviado ") + new Date(sent).toLocaleString("es-AR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) + "."));
+  return {c, falta: tipoForzado==="verificar" ? true : !sent};
+}
+function renderAvisos(){
+  let falta = 0;
+  const web = turnos.filter(t => t.origen==="web" && activo(t) && t.requiereSena && t.senaEstado!=="recibida" && t.fecha >= hoySrv).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
+  const bw = $("avWeb"); bw.replaceChildren();
+  if(!web.length) bw.append(el("div","empty","No hay reservas web pendientes de verificar."));
+  web.forEach(t => { const x = avisoCard(t, "verificar"); falta++; bw.append(x.c); });
+  const man = manana();
+  $("avHoyT").textContent = "Hoy · " + fLarga(hoySrv); $("avManT").textContent = "Mañana · " + fLarga(man);
+  [[hoySrv,"avHoy"],[man,"avMan"]].forEach(([f,id]) => {
+    const box = $(id); box.replaceChildren();
+    const ts = turnos.filter(t => t.fecha===f && activo(t) && t.estado!=="asistio" && t.estado!=="ausente" && !(t.origen==="web" && t.comprobante && t.senaEstado!=="recibida")).sort((a,b)=>a.hora.localeCompare(b.hora));
+    if(!ts.length){ box.append(el("div","empty","No hay avisos para enviar.")); return; }
+    ts.forEach(t => { const x = avisoCard(t); if(x.falta) falta++; box.append(x.c); });
+  });
+  document.querySelectorAll(".avBadge").forEach(b => { b.textContent = falta; b.classList.toggle("hidden", !falta); });
+}
+
+/* ---------- pacientes ---------- */
+function renderPac(){
+  const q = $("q").value, box = $("pacList"); box.replaceChildren();
+  const arr = (q.trim() ? buscarPac(q) : [...pacientes]).sort((a,b) => norm((a.apellido||"")+(a.nombre||"")).localeCompare(norm((b.apellido||"")+(b.nombre||""))));
+  if(!arr.length){ box.append(el("div","empty", pacientes.length ? "Sin resultados para esa búsqueda." : "Todavía no hay pacientes. Se crean solos con cada reserva o turno nuevo.")); return; }
+  arr.forEach(p => {
+    const r = el("button","prow"); r.type="button";
+    const l = el("div"); l.append(el("div","n", (p.apellido||"") + ", " + (p.nombre||"")), el("div","s", [p.telefono, p.dni && "DNI " + p.dni].filter(Boolean).join(" · ")));
+    const prox = turnos.filter(t => t.pacienteId===p.id && activo(t) && t.fecha >= hoySrv).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora))[0];
+    r.append(l, prox ? el("span","pill", "Próximo: " + fCorta(prox.fecha)) : el("span"));
+    r.onclick = () => openPac(p.id);
+    box.append(r);
+  });
+}
+$("q").addEventListener("input", renderPac);
+function openPac(id){
+  const p = pacById(id); if(!p) return;
+  const B = $("pacBody"); B.replaceChildren();
+  const h = el("div","shead"); h.append(el("h2",null,pacNombre(p)));
+  const x = el("button","x","×"); x.type="button"; x.setAttribute("aria-label","Cerrar"); x.onclick = () => $("dPac").close(); h.append(x); B.append(h);
+  const dl = el("dl","d");
+  [["Teléfono",p.telefono],["DNI",p.dni],["Email",p.email],["Notas",p.notas]].forEach(([k,v]) => { if(v) dl.append(el("dt",null,k), el("dd",null,v)); });
+  B.append(dl);
+  const ac = el("div","acts");
+  const nt = el("button","btn","+ Nuevo turno"); nt.type="button"; nt.onclick = () => { $("dPac").close(); openTurno(null, false, p); };
+  const ed = el("button","btn ghost","Editar datos"); ed.type="button"; ed.onclick = () => { $("dPac").close(); openPacEdit(p); };
+  ac.append(nt, ed);
+  if(p.telefono){ const w = el("a","btn wa full","Escribir por WhatsApp"); w.href = waUrl(p.telefono, "Hola " + (p.nombre||"") + ", te escribimos del consultorio de la Dra. Carolina Mendes."); w.target="_blank"; w.rel="noopener"; ac.append(w); }
+  B.append(ac);
+  B.append(el("div","sec","Historial de turnos"));
+  const hs = turnos.filter(t => t.pacienteId===p.id).sort((a,b)=>(b.fecha+b.hora).localeCompare(a.fecha+a.hora));
+  const L = el("div","list");
+  if(!hs.length) L.append(el("div","empty","Sin turnos todavía."));
+  hs.forEach(t => { const it = itemTurno(t, true); it.onclick = () => { $("dPac").close(); openDet(t.id); }; L.append(it); });
+  B.append(L);
+  if(!$("dPac").open) $("dPac").showModal();
+}
+let pe = null;
+function openPacEdit(p){
+  pe = p || null;
+  $("peTitle").textContent = p ? "Editar paciente" : "Nuevo paciente";
+  [["peNombre","nombre"],["peApellido","apellido"],["peTel","telefono"],["peDni","dni"],["peMail","email"],["peNotas","notas"]].forEach(([i,k]) => $(i).value = p ? (p[k]||"") : "");
+  $("peErr").classList.add("hidden"); $("dPacEdit").showModal();
+}
+$("newPacBtn").onclick = () => openPacEdit(null);
+$("peForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = {id: pe ? pe.id : undefined, nombre:$("peNombre").value, apellido:$("peApellido").value, telefono:$("peTel").value, dni:$("peDni").value, email:$("peMail").value, notas:$("peNotas").value};
+  try{ const j = await op({op:"savePaciente", paciente:data}); $("dPacEdit").close(); toast("Paciente guardado"); openPac(j.id); }
+  catch(ex){ if(ex.message!=="401"){ $("peErr").textContent = ex.message; $("peErr").classList.remove("hidden"); } }
+});
+
+/* ---------- configuración ---------- */
+const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+function fillCfg(){
+  if(!cfg) return;
+  $("cSena").value = cfg.sena; $("cAlias").value = cfg.alias||""; $("cTitular").value = cfg.titular||"";
+  $("cDesde").value = cfg.desde; $("cHasta").value = cfg.hasta; $("cAnt").value = cfg.diasAnticipacion || 60;
+  const dd = $("cDias"); dd.replaceChildren();
+  [1,2,3,4,5,6,0].forEach(i => { const b = el("button","chip" + ((cfg.dias||[]).includes(i) ? " on" : ""), DIAS[i]); b.type="button"; b.dataset.d = i; b.onclick = () => b.classList.toggle("on"); dd.append(b); });
+  $("cSedes").value = (cfg.sedes||[]).map(s => s.nombre + (s.dir ? " — " + s.dir : "")).join("\n");
+  $("cServ").value = (cfg.servicios||[]).map(s => s.nombre + " | " + s.min + " | " + (s.precio ?? "")).join("\n");
+}
+$("cfgForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const sedes = $("cSedes").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [n,...d] = l.split(/\s+[—-]\s+/); return {nombre:n.trim(), dir:d.join(" - ").trim()}; });
+  const servicios = $("cServ").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [n,m,p] = l.split("|").map(x => (x||"").trim()); const pr = p.replace(/\D/g,""); return {nombre:n, min:Number(m.replace(/\D/g,""))||30, precio: pr ? Number(pr) : null}; });
+  const dias = [...$("cDias").querySelectorAll(".chip.on")].map(b => Number(b.dataset.d));
+  $("cfgSave").disabled = true;
+  try{ await op({op:"saveConfig", config:{sena:$("cSena").value, alias:$("cAlias").value, titular:$("cTitular").value, desde:$("cDesde").value, hasta:$("cHasta").value, dias, sedes, servicios, diasAnticipacion:$("cAnt").value}}); toast("Configuración guardada"); fillCfg(); }
+  catch(ex){ if(ex.message!=="401") toast(ex.message); }
+  finally{ $("cfgSave").disabled = false; }
+});
+
+function renderAll(){ if(!cfg) return; renderSedes(); renderCal(); renderDay(); renderPac(); renderAvisos(); }
+
+setStep(1, true);
+route();
+}
+</script>
+</body>
+</html>
